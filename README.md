@@ -4,6 +4,10 @@
 
 [简体中文](README_CN.md)
 
+[Features](#readme-section-1) · [Quick Start](#readme-section-2) · [How It Works](#readme-section-3) · [Custom Themes](#readme-section-4) · [Project Structure](#readme-section-7) · [Security](#readme-section-8) · [Contributing](#readme-section-9)
+
+<a id="readme-section-1"></a>
+
 ## Features
 
 - **Fully Automated Pipeline** — 6+1 stages from topic to WeChat draft, zero user confirmation needed
@@ -14,6 +18,8 @@
 - **WeChat Draft Publishing** — Uploads images to WeChat CDN and creates drafts via official API
 - **2 Built-in Themes** — `tech-digest` and `news-minimal` (Anthropic brand colors)
 - **Custom Themes** — Copy a theme folder, edit `theme.yaml`, done
+
+<a id="readme-section-2"></a>
 
 ## Quick Start
 
@@ -44,6 +50,8 @@ cp data/credentials.example.yaml data/credentials.yaml
 Or give a direct prompt:
 
 > Search for the latest AI news and create a WeChat article about it.
+
+<a id="readme-section-3"></a>
 
 ## How It Works
 
@@ -83,6 +91,51 @@ Expands the winning draft into a complete 1500-3000 word article.
 ### Stage 6: Publish
 Converts to styled HTML → generates cover → pushes to WeChat draft. Fully automatic.
 
+<a id="readme-section-4"></a>
+
+## Custom Themes
+
+1. Copy an existing theme:
+   ```bash
+   cp -r scripts/themes/tech-digest scripts/themes/my-theme
+   ```
+
+2. Edit `my-theme/theme.yaml` — change colors, typography, icons
+
+3. Use it:
+   ```bash
+   python3 scripts/md_to_styled_html.py article.md -t my-theme -o article.html
+   ```
+
+See [references/style-guide.md](references/style-guide.md) for full configuration options.
+
+<a id="readme-section-5"></a>
+
+## Cover Style Presets
+
+| Style | Description | Best For |
+|-------|-------------|----------|
+| `gradient` | Gradient bg + centered card | General news |
+| `accent-bar` | Dark bg + left accent bar | Tech / AI articles |
+| `split` | Text left + color block right | Comparison articles |
+| `minimal` | Gradient bg + large title | Short titles |
+| `geometric` | Light bg + geometric decorations | Editorial feel |
+
+<a id="readme-section-6"></a>
+
+## Dependencies
+
+| Package | Purpose |
+|---------|---------|
+| `mistune` | Markdown parsing |
+| `pygments` | Code syntax highlighting |
+| `pyyaml` | YAML config loading |
+| `Pillow` | Image processing |
+| `wechatpy` + `cryptography` | WeChat API authentication |
+| `requests` | HTTP requests |
+
+<a id="readme-section-7"></a>
+
 ## Project Structure
 
 ```
@@ -116,54 +169,25 @@ topic-to-wechat/
     └── memory.md                   # Persistent preferences
 ```
 
-## Custom Themes
-
-1. Copy an existing theme:
-   ```bash
-   cp -r scripts/themes/tech-digest scripts/themes/my-theme
-   ```
-
-2. Edit `my-theme/theme.yaml` — change colors, typography, icons
-
-3. Use it:
-   ```bash
-   python3 scripts/md_to_styled_html.py article.md -t my-theme -o article.html
-   ```
-
-See [references/style-guide.md](references/style-guide.md) for full configuration options.
-
-## Cover Style Presets
-
-| Style | Description | Best For |
-|-------|-------------|----------|
-| `gradient` | Gradient bg + centered card | General news |
-| `accent-bar` | Dark bg + left accent bar | Tech / AI articles |
-| `split` | Text left + color block right | Comparison articles |
-| `minimal` | Gradient bg + large title | Short titles |
-| `geometric` | Light bg + geometric decorations | Editorial feel |
-
-## Dependencies
-
-| Package | Purpose |
-|---------|---------|
-| `mistune` | Markdown parsing |
-| `pygments` | Code syntax highlighting |
-| `pyyaml` | YAML config loading |
-| `Pillow` | Image processing |
-| `wechatpy` + `cryptography` | WeChat API authentication |
-| `requests` | HTTP requests |
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+<a id="readme-section-8"></a>
 
 ## Security
 
 See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
+<a id="readme-section-9"></a>
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+<a id="readme-section-10"></a>
+
 ## License
 
 [MIT](LICENSE) © 2026 Mileson
+
+<a id="readme-section-11"></a>
 
 ## Author
 

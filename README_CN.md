@@ -4,6 +4,10 @@
 
 [English](README.md)
 
+[功能特性](#readme-section-1) · [自定义主题](#readme-section-2) · [快速开始](#readme-section-3) · [工作流程](#readme-section-4) · [项目结构](#readme-section-5) · [仓库导航](#readme-section-8) · [安全](#readme-section-9)
+
+<a id="readme-section-1"></a>
+
 ## 功能特性
 
 - **全自动流水线** — 6+1 阶段从选题到微信草稿，全程无需用户确认
@@ -14,6 +18,26 @@
 - **微信草稿推送** — 图片上传到微信 CDN，通过官方 API 创建草稿
 - **2 套内置主题** — `tech-digest` 和 `news-minimal`（Anthropic 品牌配色）
 - **自定义主题** — 复制主题文件夹，修改 `theme.yaml` 即可
+
+<a id="readme-section-2"></a>
+
+## 自定义主题
+
+1. 复制现有主题：
+   ```bash
+   cp -r scripts/themes/tech-digest scripts/themes/my-theme
+   ```
+
+2. 编辑 `my-theme/theme.yaml` — 修改颜色、排版、图标
+
+3. 使用新主题：
+   ```bash
+   python3 scripts/md_to_styled_html.py article.md -t my-theme -o article.html
+   ```
+
+详见 [references/style-guide.md](references/style-guide.md)。
+
+<a id="readme-section-3"></a>
 
 ## 快速开始
 
@@ -44,6 +68,8 @@ cp data/credentials.example.yaml data/credentials.yaml
 或直接对话：
 
 > 搜索最新的 AI 新闻，帮我生成一篇公众号文章。
+
+<a id="readme-section-4"></a>
 
 ## 工作流程
 
@@ -83,6 +109,8 @@ cp data/credentials.example.yaml data/credentials.yaml
 ### 阶段 6：排版与发布
 转换为风格化 HTML → 生成封面图 → 自动推送微信草稿箱。
 
+<a id="readme-section-5"></a>
+
 ## 项目结构
 
 ```
@@ -116,21 +144,7 @@ topic-to-wechat/
     └── memory.md                   # 持久化偏好记录
 ```
 
-## 自定义主题
-
-1. 复制现有主题：
-   ```bash
-   cp -r scripts/themes/tech-digest scripts/themes/my-theme
-   ```
-
-2. 编辑 `my-theme/theme.yaml` — 修改颜色、排版、图标
-
-3. 使用新主题：
-   ```bash
-   python3 scripts/md_to_styled_html.py article.md -t my-theme -o article.html
-   ```
-
-详见 [references/style-guide.md](references/style-guide.md)。
+<a id="readme-section-6"></a>
 
 ## 封面风格预设
 
@@ -141,6 +155,8 @@ topic-to-wechat/
 | `split` | 左文右色块双栏 | 对比类文章 |
 | `minimal` | 渐变背景 + 大号标题 | 短标题 |
 | `geometric` | 浅色背景 + 几何装饰 | 编辑感、资讯类 |
+
+<a id="readme-section-7"></a>
 
 ## 依赖
 
@@ -153,17 +169,36 @@ topic-to-wechat/
 | `wechatpy` + `cryptography` | 微信 API 认证 |
 | `requests` | HTTP 请求 |
 
-## 参与贡献
+<a id="readme-section-8"></a>
 
-详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+## 仓库导航
+
+| 入口 | 内容 |
+| --- | --- |
+| [`SKILL.md`](SKILL.md) | Agent 使用规则与执行入口 |
+| [`examples/`](examples/) | 可参考的输入与调用示例 |
+| [`references/`](references/) | 技能规则与输入输出合同 |
+| [`scripts/`](scripts/) | 开发与维护脚本 |
+
+<a id="readme-section-9"></a>
 
 ## 安全
 
 详见 [SECURITY.md](SECURITY.md)。
 
+<a id="readme-section-10"></a>
+
+## 参与贡献
+
+详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+<a id="readme-section-11"></a>
+
 ## 许可证
 
 [MIT](LICENSE) © 2026 Mileson
+
+<a id="readme-section-12"></a>
 
 ## 作者
 

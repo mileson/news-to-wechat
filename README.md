@@ -1,16 +1,34 @@
+<a id="新闻转微信公众号内容"></a>
+
+<div align="center">
+
+# 主题转公众号 · 文章创作与草稿交付
+
+**从选题、标题和大纲组织文章，再按配置完成后续交付。**
+
+选题搜索 · 文章写作 · 质量检查 · 草稿交付
+
+[![中文说明](https://img.shields.io/badge/%E8%AF%B4%E6%98%8E-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-059669)](#readme-detail-15)
+[![项目类型](https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE-Skill-6366f1)](#readme-detail-15)
+
+[✨ 核心特性](#readme-detail-15) · [✅ 适用场景](#readme-detail-audience) · [🚀 快速开始](#readme-detail-19) · [🧩 模块速查](#readme-detail-29) · [🔒 安全](#readme-detail-31) · [🎨 自定义主题](#readme-detail-17)
+
+</div>
+
+---
+
 <a id="news-to-wechat"></a>
 
-# 新闻转微信公众号内容
 
 > Claude Code / Cursor Skill：联网搜索最新资讯 → 生成主题文章 → 推送微信公众号草稿箱，全流程自动化，零用户交互。
 
-
-
-[功能特性](#readme-section-1) · [自定义主题](#readme-section-2) · [快速开始](#readme-section-3) · [工作流程](#readme-section-4) · [项目结构](#readme-section-5) · [仓库导航](#readme-section-8) · [安全](#readme-section-9)
-
 <a id="readme-section-1"></a>
 
-## 功能特性
+<a id="功能特性"></a>
+
+<a id="readme-detail-15"></a>
+
+## ✨ 核心特性
 
 - **全自动流水线** — 6+1 阶段从选题到微信草稿，全程无需用户确认
 - **三风格候选稿** — 并行生成 3 份候选稿（技术专家 / 故事描述 / 幽默犀利），自动评分选最优
@@ -21,9 +39,19 @@
 - **2 套内置主题** — `tech-digest` 和 `news-minimal`（Anthropic 品牌配色）
 - **自定义主题** — 复制主题文件夹，修改 `theme.yaml` 即可
 
+<a id="readme-detail-audience"></a>
+
+## ✅ 适用场景
+
+适合使用 Agent 准备公众号主题文章的创作者。
+
 <a id="readme-section-2"></a>
 
-## 自定义主题
+<a id="自定义主题"></a>
+
+<a id="readme-detail-17"></a>
+
+## 🎨 自定义主题
 
 1. 复制现有主题：
    ```bash
@@ -41,7 +69,13 @@
 
 <a id="readme-section-3"></a>
 
-## 快速开始
+<a id="快速开始"></a>
+
+<a id="readme-detail-19"></a>
+
+## 🚀 快速开始
+
+从下面的现有入口开始，按顺序准备环境、配置并完成首次运行。
 
 ### 前置条件
 
@@ -73,7 +107,13 @@ cp data/credentials.example.yaml data/credentials.yaml
 
 <a id="readme-section-4"></a>
 
-## 工作流程
+<a id="工作流程"></a>
+
+<a id="readme-detail-21"></a>
+
+## 🔄 工作流程
+
+按下面的步骤查看输入、执行动作与交付位置。
 
 ```
 ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐
@@ -113,7 +153,16 @@ cp data/credentials.example.yaml data/credentials.yaml
 
 <a id="readme-section-5"></a>
 
-## 项目结构
+<a id="项目结构"></a>
+
+<a id="readme-detail-23"></a>
+
+## 📁 项目结构
+
+下面按实现职责列出目录位置，便于把修改放回对应模块。
+
+<details>
+<summary>展开目录与模块位置</summary>
 
 ```
 topic-to-wechat/
@@ -146,9 +195,15 @@ topic-to-wechat/
     └── memory.md                   # 持久化偏好记录
 ```
 
+</details>
+
 <a id="readme-section-6"></a>
 
-## 封面风格预设
+<a id="封面风格预设"></a>
+
+<a id="readme-detail-25"></a>
+
+## 🎨 封面风格预设
 
 | 风格 | 说明 | 适用场景 |
 |------|------|---------|
@@ -160,7 +215,11 @@ topic-to-wechat/
 
 <a id="readme-section-7"></a>
 
-## 依赖
+<a id="依赖"></a>
+
+<a id="readme-detail-27"></a>
+
+## ⚙️ 依赖
 
 | 包 | 用途 |
 |---|------|
@@ -173,36 +232,58 @@ topic-to-wechat/
 
 <a id="readme-section-8"></a>
 
-## 仓库导航
+<a id="仓库导航"></a>
 
-| 入口 | 内容 |
-| --- | --- |
-| [`SKILL.md`](SKILL.md) | Agent 使用规则与执行入口 |
-| [`examples/`](examples/) | 可参考的输入与调用示例 |
-| [`references/`](references/) | 技能规则与输入输出合同 |
-| [`scripts/`](scripts/) | 开发与维护脚本 |
+<a id="readme-detail-29"></a>
+
+## 🧩 模块速查
+
+按要处理的工作选择入口，先看模块职责，再进入对应文件或目录。
+
+| 模块入口 | 负责什么 | 什么时候看 |
+| --- | --- | --- |
+| [`SKILL.md`](SKILL.md) | Agent 使用规则与执行入口 | 让 Agent 读取任务规则、所需材料与交付要求 |
+| [`examples/`](examples/) | 可参考的输入与调用示例 | 用现有样例核对输入格式和调用方式 |
+| [`references/`](references/) | 技能规则与输入输出合同 | 核对输入约定、操作细节与适用边界 |
+| [`scripts/`](scripts/) | 开发与维护脚本 | 查找构建、验证或维护的现有命令 |
 
 <a id="readme-section-9"></a>
 
-## 安全
+<a id="安全"></a>
+
+<a id="readme-detail-31"></a>
+
+## 🔒 安全
 
 详见 [SECURITY.md](SECURITY.md)。
 
 <a id="readme-section-10"></a>
 
-## 参与贡献
+<a id="参与贡献"></a>
+
+<a id="readme-detail-33"></a>
+
+## 🤝 参与贡献
 
 详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 <a id="readme-section-11"></a>
 
-## 许可证
+<a id="许可证"></a>
+
+<a id="readme-detail-35"></a>
+
+## 📄 许可证
 
 [MIT](LICENSE) © 2026 Mileson
 
 <a id="readme-section-12"></a>
 
-## 作者
+<a id="作者"></a>
+
+<a id="readme-detail-37"></a>
+
+## 👤 作者
 
 - X: [Mileson07](https://x.com/Mileson07)
 - 小红书: [超级峰](https://xhslink.com/m/4LnJ9aB1f97)
